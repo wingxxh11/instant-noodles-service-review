@@ -141,6 +141,21 @@ def check(line, scores):
     for _, candidate, _ in CANDIDATES:
         assert 1 <= len(candidate) <= 199
         assert candidate.strip()
+    # The pick must sit at the top of the gate sheet.
+    assert sum(scores) == max(sum(s) for _, _, s in CANDIDATES)
+    # The duel separation must hold under both judges: at the first
+    # differing criterion against the incumbent, the winner leads.
+    # That is the lexicographic evidence the replacement rests on,
+    # so a future edit that breaks it fails here, not on the board.
+    winner_vectors = DUEL_SCORES[WINNER_FAMILY]
+    incumbent_vectors = DUEL_SCORES["incumbent sink-service"]
+    for winner, incumbent in zip(winner_vectors, incumbent_vectors):
+        first_diff = next(
+            w - i for w, i in zip(winner, incumbent) if w != i
+        )
+        assert first_diff > 0, (winner, incumbent)
+        # And the payoff criteria stay maxed under both judges.
+        assert winner[3] == 3 and winner[4] == 3, winner
 
 
 def main():
