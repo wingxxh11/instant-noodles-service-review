@@ -105,9 +105,22 @@ CANDIDATES = [
     ),
 ]
 
-# Provisional pick before the revised duel: the mom-lie line, on
-# first-person strength. The duel verdict below may flip this.
-WINNER_FAMILY = "would-not-return / mom-lie"
+# Final pick after the revised blind duel: the service / ex-text
+# line. All three revised challengers beat the incumbent 32/32
+# under both judges (pooled 64/64, Wilson lower bound 0.8928, a
+# zero-loss tournament). This line ships because it is the only
+# challenger with C4=3 and C5=3 under both judges: judge C scored
+# it (3,3,3,3,3) and judge D (3,2,3,3,3), against the incumbent's
+# (3,2,3,2,3) under both. The mom-lie runner-up scored C5=2 under
+# both judges, so the provisional pick flips here.
+WINNER_FAMILY = "service / ex-text readiness"
+
+# Blind-duel criterion vectors, as scored independently by the two
+# revised-duel judges. The incumbent is the round-1 entry.
+DUEL_SCORES = {
+    "service / ex-text readiness": ((3, 3, 3, 3, 3), (3, 2, 3, 3, 3)),
+    "incumbent sink-service": ((3, 2, 3, 2, 3), (3, 2, 3, 2, 3)),
+}
 
 
 def pick_winner():
